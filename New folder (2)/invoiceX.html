@@ -1,0 +1,2491 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="true">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="InvoiceX">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="description" content="نظام إدارة الفواتير والمبيعات - InvoiceX - تطبيق ويب متقدم للفواتير والمبيعات بدون إنترنت">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%232563eb' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='100' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3EX%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%232563eb' width='100' height='100'/%3E%3Ctext x='50' y='50' font-size='70' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3EX%3C/text%3E%3C/svg%3E">
+  <title>InvoiceX - نظام إدارة الفواتير والمبيعات</title>
+  <style>
+    * { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html, body { height: 100%; }
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 50%, #1a1a1a 100%) !important;
+    }
+    body {
+      background: linear-gradient(135deg, #f0f4f8 0%, #d9e8f5 50%, #e8f0f7 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 193, 7, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(144, 202, 249, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .min-h-full {
+      position: relative;
+      z-index: 1;
+    }
+    /* Currency coin decorations */
+    .currency-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .coin {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      animation: floatCoin 5s infinite ease-in-out;
+      opacity: 0.45;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.8));
+    }
+    .coin:nth-child(2) { animation: floatCoin 5s infinite ease-in-out; }
+    .coin:nth-child(3) { animation: floatCoin 5.5s infinite ease-in-out; }
+    .coin:nth-child(4) { animation: floatCoin 5.2s infinite ease-in-out; }
+    .coin:nth-child(5) { animation: floatCoin 5.8s infinite ease-in-out; }
+    .coin:nth-child(6) { animation: floatCoin 5.3s infinite ease-in-out; }
+    .coin:nth-child(7) { animation: floatCoin 5.9s infinite ease-in-out; }
+    .coin:nth-child(8) { animation: floatCoin 5.1s infinite ease-in-out; }
+    .coin:nth-child(9) { animation: floatCoin 5.7s infinite ease-in-out; }
+    .coin:nth-child(10) { animation: floatCoin 5.4s infinite ease-in-out; }
+    .coin:nth-child(11) { animation: floatCoin 5.6s infinite ease-in-out; }
+    @keyframes floatCoin {
+      0% { transform: translateY(0) translateX(0) scale(1) rotateY(0deg); }
+      25% { transform: translateY(-100px) translateX(80px) scale(1.08) rotateY(90deg); }
+      50% { transform: translateY(-120px) translateX(-90px) scale(1.05) rotateY(180deg); }
+      75% { transform: translateY(-60px) translateX(70px) scale(1.1) rotateY(270deg); }
+      100% { transform: translateY(0) translateX(0) scale(1) rotateY(360deg); }
+    }
+    @keyframes spin3D {
+      0% { transform: rotateX(0deg) rotateY(0deg); }
+      100% { transform: rotateX(0deg) rotateY(0deg); }
+    }
+    body.dark-mode .glass-card {
+      background: rgba(30, 30, 30, 0.95);
+      color: #e0e0e0;
+    }
+    body.dark-mode input, body.dark-mode select {
+      background: #2a2a2a !important;
+      color: #e0e0e0 !important;
+      border-color: #444 !important;
+    }
+    body.dark-mode .text-gray-600 { color: #a0a0a0; }
+    body.dark-mode .text-gray-800 { color: #e0e0e0; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 0, 0, 0.08) 20%,
+        rgba(0, 0, 0, 0.12) 50%,
+        rgba(0, 0, 0, 0.08) 80%,
+        transparent
+      );
+      pointer-events: none;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 50%, #1e3a5f 100%);
+    }
+    .invoicex-title {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 25%, #ffd666 50%, #52c41a 75%, #1890ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3));
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 
+        2px 2px 4px rgba(255,107,107,0.3),
+        4px 4px 8px rgba(255,142,83,0.3),
+        6px 6px 12px rgba(255,214,102,0.3);
+      transform: perspective(1000px) rotateX(5deg) rotateZ(-2deg);
+      animation: titleFloat 3s ease-in-out infinite, titleGlow 3s ease-in-out infinite;
+    }
+    @keyframes titleFloat {
+      0%, 100% { transform: perspective(1000px) rotateX(5deg) rotateZ(-2deg) translateY(0); }
+      50% { transform: perspective(1000px) rotateX(5deg) rotateZ(-2deg) translateY(-10px); }
+    }
+    @keyframes titleGlow {
+      0%, 100% { 
+        filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3)) drop-shadow(0 0 20px rgba(255,107,107,0.4));
+      }
+      50% { 
+        filter: drop-shadow(0 12px 30px rgba(0,0,0,0.5)) drop-shadow(0 0 40px rgba(255,107,107,0.8));
+      }
+    }
+    .title-icon {
+      display: inline-block;
+      width: 120px;
+      height: 120px;
+      margin-left: 15px;
+      animation: iconRotate 8s linear infinite;
+      background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 25%, #ffd666 50%, #52c41a 75%, #1890ff 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      box-shadow: 0 12px 40px rgba(255, 107, 107, 0.5), inset 0 -2px 8px rgba(0,0,0,0.1);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+    @keyframes iconRotate {
+      0% { transform: rotateY(0deg) rotateX(0deg); }
+      100% { transform: rotateY(360deg) rotateX(360deg); }
+    }
+    /* Custom Icon Styles */
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 32px;
+      font-weight: bold;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .icon-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: inherit;
+      z-index: -1;
+    }
+    .products-icon {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    }
+    .cost-icon {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    }
+    .revenue-icon {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+    }
+    .profit-icon {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+    .action-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+      margin-right: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .action-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .pdf-icon { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+    .excel-icon { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+    .report-icon { background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%); }
+    .annual-icon { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); }
+    .filter-icon { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); }
+    .inventory-icon { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); }
+    .chart-icon { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+    .backup-icon { background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); }
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+    }
+    .stat-card {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(0, 0, 0, 0.06) 20%,
+        rgba(0, 0, 0, 0.1) 50%,
+        rgba(0, 0, 0, 0.06) 80%,
+        transparent
+      );
+    }
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.2);
+    }
+    .table-row {
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .table-row::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, 
+        transparent,
+        rgba(0, 0, 0, 0.03),
+        transparent
+      );
+    }
+    .table-row:hover {
+      background: rgba(59, 130, 246, 0.08);
+      padding-left: 8px;
+      transition: all 0.2s ease;
+    }
+    
+    /* تحسين الجداول للجوال */
+    @media (max-width: 768px) {
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      thead {
+        background-color: #f3f4f6;
+      }
+      th {
+        padding: 8px 4px !important;
+        font-size: 11px !important;
+      }
+      td {
+        padding: 8px 4px !important;
+        font-size: 11px !important;
+      }
+      .table-row {
+        display: table-row;
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+    .category-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    /* Decorative ornate icons - Elegant grayscale ornaments */
+    .decoration-icon {
+      position: fixed;
+      font-size: 2.5rem;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+      animation: float-decoration 8s ease-in-out infinite;
+      color: #333;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08)) blur(0.3px);
+      text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9);
+    }
+    @keyframes float-decoration {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      25% { transform: translateY(-40px) rotate(12deg) scale(1.08); }
+      50% { transform: translateY(-70px) rotate(-12deg) scale(1.15); }
+      75% { transform: translateY(-35px) rotate(8deg) scale(1.1); }
+    }
+    .decoration-icon:nth-child(2) { animation-delay: 0.8s; }
+    .decoration-icon:nth-child(3) { animation-delay: 1.6s; }
+    .decoration-icon:nth-child(4) { animation-delay: 2.4s; }
+    .decoration-icon:nth-child(5) { animation-delay: 3.2s; }
+    .decoration-icon:nth-child(6) { animation-delay: 4s; }
+    .decoration-icon:nth-child(7) { animation-delay: 4.8s; }
+    .decoration-icon:nth-child(8) { animation-delay: 5.6s; }
+    
+    /* Ornate corner flourishes */
+    .ornate-corner {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.15;
+      font-size: 4rem;
+      font-weight: 900;
+      color: #333;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+    }
+    .ornate-top-left {
+      top: -20px;
+      left: -20px;
+      animation: spin-slow 20s linear infinite;
+    }
+    .ornate-top-right {
+      top: -20px;
+      right: -20px;
+      transform: scaleX(-1);
+      animation: spin-slow-reverse 20s linear infinite;
+    }
+    .ornate-bottom-left {
+      bottom: -20px;
+      left: -20px;
+      transform: scaleY(-1);
+      animation: spin-slow-reverse 20s linear infinite;
+    }
+    .ornate-bottom-right {
+      bottom: -20px;
+      right: -20px;
+      transform: scaleX(-1) scaleY(-1);
+      animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spin-slow-reverse {
+      0% { transform: rotate(360deg) scaleX(-1); }
+      100% { transform: rotate(0deg) scaleX(-1); }
+    }
+    
+    /* Elegant divider lines */
+    .decorative-divider {
+      position: relative;
+      height: 2px;
+      background: linear-gradient(90deg, 
+        transparent,
+        rgba(0, 0, 0, 0.1) 10%,
+        rgba(0, 0, 0, 0.15) 20%,
+        rgba(0, 0, 0, 0.1) 80%,
+        transparent 90%
+      );
+      margin: 24px 0;
+    }
+    .decorative-divider::before,
+    .decorative-divider::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      color: rgba(0, 0, 0, 0.12);
+      background: white;
+      padding: 0 8px;
+    }
+    .decorative-divider::before {
+      left: 50%;
+      transform: translateY(-50%) translateX(-50%);
+    }
+    
+    /* Corner ribbons */
+    .ribbon-accent {
+      position: relative;
+    }
+    .ribbon-accent::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(0, 0, 0, 0.08) 15%,
+        rgba(0, 0, 0, 0.12) 50%,
+        rgba(0, 0, 0, 0.08) 85%,
+        transparent
+      );
+      border-radius: 50%;
+    }
+    
+    /* Subtle background patterns */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.01) 2px,
+          rgba(0, 0, 0, 0.01) 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.005) 2px,
+          rgba(0, 0, 0, 0.005) 4px
+        );
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    /* Elegant pattern overlays */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 35px,
+          rgba(0, 0, 0, 0.02) 35px,
+          rgba(0, 0, 0, 0.02) 70px
+        );
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    
+    /* Subtle corner ornaments */
+    .glass-card {
+      position: relative;
+      box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+        0 2px 8px rgba(0, 0, 0, 0.08),
+        0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.8),
+        transparent
+      );
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    
+    /* Section-specific ornaments */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 35px,
+          rgba(0, 0, 0, 0.02) 35px,
+          rgba(0, 0, 0, 0.02) 70px
+        );
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    
+    /* Header ornaments - Crown style */
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 30px;
+      background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(59, 130, 246, 0.1) 25%,
+        rgba(59, 130, 246, 0.15) 50%,
+        rgba(59, 130, 246, 0.1) 75%,
+        transparent 100%
+      );
+      clip-path: polygon(
+        0% 100%,
+        5% 60%, 10% 80%, 15% 40%,
+        20% 70%, 25% 35%, 30% 65%,
+        35% 30%, 40% 60%, 45% 25%,
+        50% 50%, 55% 25%, 60% 60%,
+        65% 30%, 70% 65%, 75% 35%,
+        80% 70%, 85% 40%, 90% 80%, 95% 60%,
+        100% 100%
+      );
+      pointer-events: none;
+    }
+    
+    /* Stats cards ornaments - Diamond corners */
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(59, 130, 246, 0.15) 20%,
+        rgba(59, 130, 246, 0.25) 50%,
+        rgba(59, 130, 246, 0.15) 80%,
+        transparent
+      );
+      border-radius: 50%;
+    }
+    
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -8px;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), transparent);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+    
+    /* Form section - Ornate frame */
+    #sales-form::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, 
+        transparent,
+        rgba(59, 130, 246, 0.3) 10%,
+        rgba(59, 130, 246, 0.5) 50%,
+        rgba(59, 130, 246, 0.3) 90%,
+        transparent
+      );
+      border-radius: 2px;
+    }
+    
+    /* Search bar ornaments - Side flourishes */
+    #search-input::before {
+      content: '◇◇◇';
+      position: absolute;
+      left: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: rgba(59, 130, 246, 0.15);
+      letter-spacing: 3px;
+    }
+    
+    #search-input::after {
+      content: '◇◇◇';
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: rgba(59, 130, 246, 0.15);
+      letter-spacing: 3px;
+    }
+    
+    /* Alert ornaments - Warning stripes */
+    #low-profit-alert::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f97316,
+        #f97316 10px,
+        #fbbf24 10px,
+        #fbbf24 20px
+      );
+    }
+    
+    /* Table ornaments - Row separators */
+    .table-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(59, 130, 246, 0.05) 20%,
+        rgba(59, 130, 246, 0.1) 50%,
+        rgba(59, 130, 246, 0.05) 80%,
+        transparent
+      );
+    }
+    
+    /* Action buttons ornaments - Dot patterns */
+    #sales-form .grid::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 40%, transparent 70%);
+      background-size: 8px 100%;
+      background-position: 0 0;
+      pointer-events: none;
+    }
+    
+    /* Smart insights card ornaments - Scroll pattern */
+    .glass-card.mt-6 h2::after {
+      content: '※ ※ ※';
+      position: absolute;
+      right: 100%;
+      margin-right: 10px;
+      font-size: 12px;
+      color: rgba(59, 130, 246, 0.2);
+      letter-spacing: 2px;
+    }
+    
+    /* Insights cards inner ornaments */
+    .glass-card.rounded-2xl.p-4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent,
+        currentColor 20%,
+        currentColor 80%,
+        transparent
+      );
+      opacity: 0.1;
+    }
+    
+    /* Action buttons ornaments - Underline flourish */
+    .flex.flex-wrap.justify-center::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(59, 130, 246, 0.15) 20%,
+        rgba(59, 130, 246, 0.3) 50%,
+        rgba(59, 130, 246, 0.15) 80%,
+        transparent
+      );
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    /* Footer ornaments - Decorative line */
+    footer::before {
+      content: '◆ ◆ ◆';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -20px;
+      font-size: 10px;
+      color: rgba(147, 197, 253, 0.3);
+      letter-spacing: 8px;
+    }
+    
+    footer::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      width: 150px;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent,
+        rgba(147, 197, 253, 0.4),
+        transparent
+      );
+      transform: translateX(-50%);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: 600;
+      color: #6b7280;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    .tab-btn.active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    /* Mobile-first responsive design */
+    @media (max-width: 640px) {
+      html, body { font-size: 15px; }
+      .min-h-full { padding: 8px 10px; }
+      header { margin-bottom: 12px; flex-direction: column; gap: 8px; }
+      .invoicex-title { font-size: 1.75rem; letter-spacing: 1px; }
+      .title-icon { width: 55px; height: 55px; font-size: 32px; margin-left: 8px; }
+      .glass-card { padding: 14px; border-radius: 14px; }
+      .stat-card { padding: 10px; }
+      .icon-box { width: 40px; height: 40px; font-size: 20px; }
+      .grid { gap: 6px !important; }
+      table { font-size: 12px; }
+      th, td { padding: 6px !important; }
+      .px-4 { padding-left: 6px !important; padding-right: 6px !important; }
+      .py-4 { padding-top: 6px !important; padding-bottom: 6px !important; }
+      .py-3 { padding-top: 8px !important; padding-bottom: 8px !important; }
+      button { 
+        padding: 10px 12px; 
+        font-size: 13px; 
+        min-height: 44px;
+        min-width: 44px;
+        border-radius: 12px;
+      }
+      .action-icon { width: 36px; height: 36px; font-size: 18px; }
+      .modal-overlay { padding: 12px; }
+      .glass-card.rounded-3xl { max-width: 100%; }
+      .flex.flex-wrap.justify-center { 
+        gap: 6px; 
+        flex-direction: row;
+      }
+      .flex.flex-wrap.justify-center button { 
+        padding: 9px 11px; 
+        font-size: 12px;
+        flex: 1;
+        min-width: 80px;
+      }
+      .modal-overlay { display: flex !important; flex-direction: column; }
+      .glass-card.rounded-3xl { max-height: 85vh; }
+      #sales-table { font-size: 11px; }
+      .category-badge { padding: 2px 8px; font-size: 10px; }
+      input, select { font-size: 16px; } /* منع التكبير التلقائي على iOS */
+      .grid.grid-cols-1 { grid-template-columns: 1fr; }
+      .grid.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ضبط الأيقونات الثابتة للجوال */
+    @media (max-width: 640px) {
+      .coin { display: none !important; }
+      .decoration-icon { display: none !important; }
+      .ornate-corner { display: none !important; }
+      body::before { display: none !important; }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      html, body { font-size: 15px; }
+      .min-h-full { padding: 20px; }
+      .grid.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1025px) {
+      html, body { font-size: 16px; }
+      .min-h-full { padding: 24px; }
+      .grid.grid-cols-2 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Tablet and Desktop specific optimizations */
+    @media (min-width: 768px) {
+      .coin { width: 100px; height: 100px; font-size: 80px; }
+      .decoration-icon { font-size: 3rem; }
+      .ornate-corner { font-size: 5rem; }
+    }
+
+    @media (max-width: 767px) {
+      .coin { width: 60px; height: 60px; font-size: 48px; display: none; }
+      .decoration-icon { display: none; }
+      .ornate-corner { display: none; }
+      header { flex-direction: column; }
+      .title-icon { margin-left: 10px; margin-top: 10px; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script>
+    // تسجيل Service Worker ديناميكي للعمل بدون إنترنت 100%
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+const CACHE_NAME = 'invoicex-cache-v2';
+const STATIC_ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json'
+];
+
+self.addEventListener('install', event => {
+  console.log('[SW] Installing...');
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => {
+      console.log('[SW] Caching assets');
+      return Promise.all(
+        STATIC_ASSETS.map(url => {
+          return fetch(url).then(response => {
+            if (response.ok) {
+              cache.put(url, response);
+            }
+          }).catch(e => console.log('[SW] Cache error:', e));
+        })
+      );
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', event => {
+  console.log('[SW] Activating...');
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(cacheName => {
+          if (cacheName !== CACHE_NAME) {
+            console.log('[SW] Deleting old cache:', cacheName);
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    })
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', event => {
+  const { request } = event;
+  const url = new URL(request.url);
+
+  // تخطي non-GET requests
+  if (request.method !== 'GET') {
+    return;
+  }
+
+  // استراتيجية: Cache First للملفات الثابتة، Network First للبيانات
+  if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/manifest.json') {
+    // Cache First مع Network Fallback
+    event.respondWith(
+      caches.match(request).then(cachedResponse => {
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        return fetch(request).then(response => {
+          if (!response || response.status !== 200) {
+            return response;
+          }
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, responseClone);
+          });
+          return response;
+        }).catch(error => {
+          console.log('[SW] Fetch error:', error);
+          return caches.match(request);
+        });
+      })
+    );
+  } else {
+    // Network First مع Cache Fallback للـ CDN والموارد الأخرى
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (!response || response.status !== 200 || response.type === 'error') {
+            return response;
+          }
+          const responseClone = response.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(request, responseClone);
+          });
+          return response;
+        })
+        .catch(error => {
+          console.log('[SW] Network error, using cache:', error);
+          return caches.match(request).catch(() => {
+            // رجوع افتراضي إذا لم يكن متاحاً في الـ cache
+            return new Response('Offline - No cached content available', {
+              status: 503,
+              statusText: 'Service Unavailable',
+              headers: new Headers({
+                'Content-Type': 'text/plain'
+              })
+            });
+          });
+        })
+    );
+  }
+});
+
+// معالجة الرسائل من الصفحة
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+`;
+
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+
+      navigator.serviceWorker.register(swUrl, { scope: '/' }).then(registration => {
+        console.log('✅ Service Worker registered successfully');
+        
+        // التحقق من التحديثات
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              console.log('📱 تحديث جديد متاح');
+            }
+          });
+        });
+      }).catch(error => {
+        console.error('❌ Service Worker registration failed:', error);
+      });
+
+      // إعادة تحميل عند توفر تحديث جديد
+      let refreshing;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+    }
+  </script>
+ </head>
+ <body class="h-full gradient-bg overflow-auto">
+  <div class="ornate-corner ornate-top-left">
+   ⟨⟨
+  </div>
+  <div class="ornate-corner ornate-top-right">
+   ⟩⟩
+  </div>
+  <div class="ornate-corner ornate-bottom-left">
+   ⟨⟨
+  </div>
+  <div class="ornate-corner ornate-bottom-right">
+   ⟩⟩
+  </div>
+  <div class="currency-bg">
+   <div class="coin" style="top: 10%; left: 8%; animation-delay: 0s;">
+    $
+   </div>
+   <div class="coin" style="top: 25%; right: 12%; animation-delay: 1s;">
+    €
+   </div>
+   <div class="coin" style="top: 50%; left: 18%; animation-delay: 2s;">
+    £
+   </div>
+   <div class="coin" style="top: 70%; right: 20%; animation-delay: 1.5s;">
+    ¥
+   </div>
+   <div class="coin" style="top: 35%; right: 30%; animation-delay: 0.8s;">
+    $
+   </div>
+   <div class="coin" style="top: 15%; left: 35%; animation-delay: 0.5s;">
+    €
+   </div>
+   <div class="coin" style="top: 45%; right: 5%; animation-delay: 1.8s;">
+    £
+   </div>
+   <div class="coin" style="top: 60%; left: 5%; animation-delay: 0.3s;">
+    ¥
+   </div>
+   <div class="coin" style="top: 30%; left: 60%; animation-delay: 1.3s;">
+    $
+   </div>
+   <div class="coin" style="top: 75%; left: 45%; animation-delay: 1.7s;">
+    €
+   </div>
+   <div class="coin" style="top: 20%; right: 45%; animation-delay: 0.7s;">
+    £
+   </div>
+  </div>
+  <div class="min-h-full p-4 md:p-6"><!-- Header -->
+   <header class="text-center mb-8 fade-in flex items-center justify-between">
+    <div class="flex-1">
+     <div class="flex items-center justify-center mb-4">
+      <h1 id="app-title" class="invoicex-title">InvoiceX</h1><span class="title-icon">📊</span>
+     </div>
+    </div><button onclick="toggleDarkMode()" class="text-white text-2xl md:text-3xl hover:scale-110 transition-transform flex-shrink-0" id="dark-toggle">🌙</button>
+   </header><!-- Search Bar -->
+   <div class="glass-card rounded-3xl p-5 mb-6 shadow-xl fade-in" style="animation-delay: 0.15s;">
+    <h3 class="text-lg font-bold text-gray-800 mb-4">🔍 البحث السريع</h3><input type="text" id="search-input" placeholder="ابحث عن منتج..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800 input-field" autocomplete="off">
+   </div><!-- Low Profit Alert -->
+   <div id="low-profit-alert" class="hidden glass-card rounded-3xl p-4 mb-6 shadow-xl fade-in border-l-4 border-orange-500 bg-orange-50">
+    <div class="flex items-start gap-3"><span class="text-3xl">⚠️</span>
+     <div>
+      <h3 class="font-bold text-orange-900 mb-2">تنبيه: منتجات برابح منخفضة</h3>
+      <p id="low-profit-list" class="text-orange-800 text-sm"></p>
+     </div>
+    </div>
+   </div><!-- Stats Cards -->
+   <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-6 fade-in" style="animation-delay: 0.1s;">
+    <div class="stat-card glass-card rounded-2xl p-4 text-center shadow-lg">
+     <div class="icon-box products-icon mx-auto mb-3">
+      📦
+     </div>
+     <div id="total-items" class="text-2xl font-bold text-gray-800">
+      0
+     </div>
+     <div class="text-gray-500 text-sm">
+      إجمالي المنتجات
+     </div>
+    </div>
+    <div class="stat-card glass-card rounded-2xl p-4 text-center shadow-lg">
+     <div class="icon-box cost-icon mx-auto mb-3">
+      💰
+     </div>
+     <div id="total-cost" class="text-2xl font-bold text-red-600">
+      0
+     </div>
+     <div class="text-gray-500 text-sm">
+      إجمالي التكلفة
+     </div>
+    </div>
+    <div class="stat-card glass-card rounded-2xl p-4 text-center shadow-lg">
+     <div class="icon-box revenue-icon mx-auto mb-3">
+      💵
+     </div>
+     <div id="total-revenue" class="text-2xl font-bold text-cyan-600">
+      0
+     </div>
+     <div class="text-gray-500 text-sm">
+      إجمالي المبيعات
+     </div>
+    </div>
+    <div class="stat-card glass-card rounded-2xl p-4 text-center shadow-lg">
+     <div class="icon-box profit-icon mx-auto mb-3">
+      📈
+     </div>
+     <div id="total-profit" class="text-2xl font-bold text-green-600">
+      0
+     </div>
+     <div class="text-gray-500 text-sm">
+      صافي الربح
+     </div>
+    </div>
+   </div><!-- Add Product Form -->
+   <div class="glass-card rounded-3xl p-5 md:p-6 mb-6 shadow-xl fade-in" style="animation-delay: 0.2s;">
+    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2"><span class="text-2xl">➕</span> إضافة منتج جديد</h2>
+    <form id="sales-form" class="space-y-4">
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+      <div><label class="block text-gray-600 text-sm font-medium mb-2">المنتج</label> <input type="text" id="product-name" required autocomplete="off" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800" placeholder="الاسم">
+      </div>
+      <div><label class="block text-gray-600 text-sm font-medium mb-2">التصنيف</label> <select id="product-category" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800"> <option value="">اختر</option> <option value="إلكترونيات">إلكترونيات</option> <option value="ملابس">ملابس</option> <option value="أطعمة">أطعمة</option> <option value="أثاث">أثاث</option> <option value="أخرى">أخرى</option> </select>
+      </div>
+      <div><label class="block text-gray-600 text-sm font-medium mb-2">الشراء</label> <input type="number" id="purchase-price" required min="0" step="0.01" inputmode="decimal" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800" placeholder="0">
+      </div>
+      <div><label class="block text-gray-600 text-sm font-medium mb-2">البيع</label> <input type="number" id="sale-price" required min="0" step="0.01" inputmode="decimal" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800" placeholder="0">
+      </div>
+      <div><label class="block text-gray-600 text-sm font-medium mb-2">الكمية</label> <input type="number" id="quantity" required min="1" inputmode="numeric" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800" placeholder="1">
+      </div>
+      <div class="flex items-end"><button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-50"> <span id="btn-text">إضافة</span> <span id="btn-loading" class="hidden">جاري...</span> </button>
+      </div>
+     </div>
+     <div id="calc-preview" class="hidden bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
+      <h3 class="text-sm font-semibold text-gray-600 mb-3">معاينة الحساب:</h3>
+      <div class="grid grid-cols-3 gap-4 text-center">
+       <div>
+        <div class="text-red-600 font-bold text-lg" id="preview-cost">
+         0
+        </div>
+        <div class="text-gray-500 text-xs">
+         التكلفة
+        </div>
+       </div>
+       <div>
+        <div class="text-blue-600 font-bold text-lg" id="preview-revenue">
+         0
+        </div>
+        <div class="text-gray-500 text-xs">
+         البيع
+        </div>
+       </div>
+       <div>
+        <div class="text-green-600 font-bold text-lg" id="preview-profit">
+         0
+        </div>
+        <div class="text-gray-500 text-xs">
+         الربح
+        </div>
+       </div>
+      </div>
+     </div>
+    </form>
+   </div><!-- Category Filter -->
+   <div id="filter-section" class="hidden glass-card rounded-3xl p-5 mb-6 shadow-xl">
+    <h3 class="text-lg font-bold text-gray-800 mb-4">🔍 تصفية حسب التصنيف</h3>
+    <div class="flex flex-wrap gap-2" id="category-filters"><button onclick="filterByCategory('الكل')" class="tab-btn active">الكل</button> <button onclick="filterByCategory('إلكترونيات')" class="tab-btn">إلكترونيات</button> <button onclick="filterByCategory('ملابس')" class="tab-btn">ملابس</button> <button onclick="filterByCategory('أطعمة')" class="tab-btn">أطعمة</button> <button onclick="filterByCategory('أثاث')" class="tab-btn">أثاث</button> <button onclick="filterByCategory('أخرى')" class="tab-btn">أخرى</button>
+    </div>
+   </div><!-- Sales Table -->
+   <div class="glass-card rounded-3xl p-5 md:p-6 shadow-xl fade-in" style="animation-delay: 0.3s;">
+    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2"><span class="text-2xl">📋</span> سجل المبيعات</h2>
+    <div class="overflow-x-auto">
+     <table class="w-full text-sm">
+      <thead>
+       <tr class="bg-gradient-to-r from-gray-100 to-gray-50 text-gray-600">
+        <th class="px-4 py-3 text-right rounded-r-xl font-semibold">المنتج</th>
+        <th class="px-4 py-3 text-center font-semibold">التصنيف</th>
+        <th class="px-4 py-3 text-center font-semibold">الشراء</th>
+        <th class="px-4 py-3 text-center font-semibold">البيع</th>
+        <th class="px-4 py-3 text-center font-semibold">الكمية</th>
+        <th class="px-4 py-3 text-center font-semibold">التكلفة</th>
+        <th class="px-4 py-3 text-center font-semibold">الإيراد</th>
+        <th class="px-4 py-3 text-center font-semibold">الربح</th>
+        <th class="px-4 py-3 text-center rounded-l-xl font-semibold">إجراء</th>
+       </tr>
+      </thead>
+      <tbody id="sales-table"></tbody>
+     </table>
+     <div id="empty-state" class="text-center py-12 text-gray-400">
+      <div class="text-5xl mb-3">
+       📭
+      </div>
+      <p class="text-lg">لا توجد مبيعات مسجلة</p>
+      <p class="text-sm">ابدأ بإضافة منتجك الأول</p>
+     </div>
+    </div>
+   </div><!-- Smart Insights Card -->
+   <div class="glass-card rounded-3xl p-5 md:p-6 shadow-xl fade-in mt-6" style="animation-delay: 0.35s;">
+    <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2"><span class="text-2xl">💡</span> إحصائيات ذكية</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+     <div class="glass-card rounded-2xl p-4 bg-gradient-to-br from-green-50 to-green-100">
+      <h3 class="text-sm font-semibold text-green-900 mb-2">أفضل منتج رابح</h3>
+      <p id="top-product" class="text-xl font-bold text-green-600">-</p>
+      <p id="top-profit" class="text-xs text-green-700 mt-1">-</p>
+     </div>
+     <div class="glass-card rounded-2xl p-4 bg-gradient-to-br from-red-50 to-red-100">
+      <h3 class="text-sm font-semibold text-red-900 mb-2">أسوأ منتج</h3>
+      <p id="worst-product" class="text-xl font-bold text-red-600">-</p>
+      <p id="worst-profit" class="text-xs text-red-700 mt-1">-</p>
+     </div>
+     <div class="glass-card rounded-2xl p-4 bg-gradient-to-br from-blue-50 to-blue-100">
+      <h3 class="text-sm font-semibold text-blue-900 mb-2">متوسط الربح اليومي</h3>
+      <p id="avg-daily-profit" class="text-xl font-bold text-blue-600">-</p>
+      <p id="best-day" class="text-xs text-blue-700 mt-1">-</p>
+     </div>
+    </div>
+   </div><!-- Action Buttons -->
+   <div class="flex flex-wrap justify-center gap-3 mt-6 mb-6 fade-in" style="animation-delay: 0.4s;"><button onclick="exportToPDF()" class="glass-card hover:bg-blue-50 text-blue-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon pdf-icon hidden md:flex">📄</span><span class="hidden sm:inline">PDF</span></button> <button onclick="exportToExcel()" class="glass-card hover:bg-green-50 text-green-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon excel-icon hidden md:flex">📊</span><span class="hidden sm:inline">Excel</span></button> <button onclick="showDailyReport()" class="glass-card hover:bg-indigo-50 text-indigo-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon report-icon hidden md:flex">📅</span><span class="hidden sm:inline">يومي</span></button> <button onclick="showMonthlyReport()" class="glass-card hover:bg-purple-50 text-purple-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon report-icon hidden md:flex">📈</span><span class="hidden sm:inline">شهري</span></button> <button onclick="showAnnualReport()" class="glass-card hover:bg-orange-50 text-orange-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon annual-icon hidden md:flex">📉</span><span class="hidden sm:inline">سنوي</span></button> <button onclick="toggleCategoryFilter()" class="glass-card hover:bg-pink-50 text-pink-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon filter-icon hidden md:flex">🔍</span><span class="hidden sm:inline">تصفية</span></button> <button onclick="showInventory()" class="glass-card hover:bg-indigo-50 text-indigo-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon inventory-icon hidden md:flex">📦</span><span class="hidden sm:inline">مخزون</span></button> <button onclick="showCharts()" class="glass-card hover:bg-cyan-50 text-cyan-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon chart-icon hidden md:flex">📊</span><span class="hidden sm:inline">رسوم</span></button> <button onclick="backupAndRestore()" class="glass-card hover:bg-yellow-50 text-yellow-600 font-bold py-2 px-3 md:px-6 rounded-xl transition-all hover:shadow-lg text-sm md:text-base flex items-center gap-1 justify-center flex-1 min-w-max md:min-w-0"><span class="action-icon backup-icon hidden md:flex">💾</span><span class="hidden sm:inline">نسخ</span></button>
+   </div><!-- Reports Modal -->
+   <div id="report-modal" class="modal-overlay">
+    <div class="glass-card rounded-3xl p-6 max-w-3xl w-full max-h-96 overflow-y-auto shadow-2xl">
+     <div class="flex justify-between items-center mb-4">
+      <h2 id="report-title" class="text-2xl font-bold text-gray-800"></h2><button onclick="closeReport()" class="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+     </div>
+     <div id="report-content" class="space-y-4"></div>
+    </div>
+   </div><!-- Advanced Filters -->
+   <div id="advanced-filter-section" class="hidden glass-card rounded-3xl p-5 mb-6 shadow-xl">
+    <h3 class="text-lg font-bold text-gray-800 mb-4">⏰ تصفية متقدمة</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+     <div><label class="block text-gray-600 text-sm font-medium mb-2">من التاريخ</label> <input type="date" id="filter-date-from" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800">
+     </div>
+     <div><label class="block text-gray-600 text-sm font-medium mb-2">إلى التاريخ</label> <input type="date" id="filter-date-to" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800">
+     </div>
+     <div><label class="block text-gray-600 text-sm font-medium mb-2">نطاق الربح</label> <select id="filter-profit-range" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800"> <option value="">الكل</option> <option value="high">أرباح عالية (+50%)</option> <option value="medium">أرباح متوسطة (20-50%)</option> <option value="low">أرباح منخفضة (0-20%)</option> <option value="loss">خسائر</option> </select>
+     </div>
+    </div><button onclick="applyAdvancedFilter()" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl transition-all">تطبيق التصفية</button>
+   </div><!-- Edit/Update Product Modal -->
+   <div id="edit-modal" class="modal-overlay">
+    <div class="glass-card rounded-3xl p-6 max-w-2xl w-full shadow-2xl">
+     <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold text-gray-800">تعديل المنتج</h2><button onclick="closeEditModal()" class="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+     </div>
+     <form id="edit-form" class="space-y-4"><input type="hidden" id="edit-id">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+       <div><label class="block text-gray-600 text-sm font-medium mb-2">المنتج</label> <input type="text" id="edit-product-name" required class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800">
+       </div>
+       <div><label class="block text-gray-600 text-sm font-medium mb-2">التصنيف</label> <select id="edit-category" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800"> <option value="إلكترونيات">إلكترونيات</option> <option value="ملابس">ملابس</option> <option value="أطعمة">أطعمة</option> <option value="أثاث">أثاث</option> <option value="أخرى">أخرى</option> </select>
+       </div>
+       <div><label class="block text-gray-600 text-sm font-medium mb-2">سعر الشراء</label> <input type="number" id="edit-purchase-price" required min="0" step="0.01" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800">
+       </div>
+       <div><label class="block text-gray-600 text-sm font-medium mb-2">سعر البيع</label> <input type="number" id="edit-sale-price" required min="0" step="0.01" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800">
+       </div>
+       <div><label class="block text-gray-600 text-sm font-medium mb-2">الكمية</label> <input type="number" id="edit-quantity" required min="1" class="w-full px-4 py-2 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:outline-none text-gray-800">
+       </div>
+      </div>
+      <div class="flex gap-3"><button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-xl transition-all">حفظ التعديلات</button> <button type="button" onclick="closeEditModal()" class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-xl transition-all">إلغاء</button>
+      </div>
+     </form>
+    </div>
+   </div><!-- Category Trend Modal -->
+   <div id="chart-modal" class="modal-overlay">
+    <div class="glass-card rounded-3xl p-6 max-w-4xl w-full h-96 shadow-2xl flex flex-col">
+     <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold text-gray-800">📊 الرسوم البيانية</h2><button onclick="closeChart()" class="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+     </div>
+     <div class="flex gap-4 mb-4"><button onclick="switchChart('profit')" class="tab-btn active">الأرباح</button> <button onclick="switchChart('category')" class="tab-btn">التصنيفات</button> <button onclick="switchChart('trend')" class="tab-btn">الاتجاهات</button>
+     </div>
+     <div class="flex-1">
+      <canvas id="chart-canvas"></canvas>
+     </div>
+    </div>
+   </div><!-- Inventory Modal -->
+   <div id="inventory-modal" class="modal-overlay">
+    <div class="glass-card rounded-3xl p-6 max-w-3xl w-full max-h-96 overflow-y-auto shadow-2xl">
+     <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold text-gray-800">📦 حالة المخزون</h2><button onclick="closeInventory()" class="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+     </div>
+     <div id="inventory-content"></div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="text-center mt-6 text-blue-200 text-sm fade-in" style="animation-delay: 0.5s;">
+    <p id="footer-text">InvoiceX © 2026</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      app_title: 'InvoiceX',
+      background_color: '#0d1b2a',
+      card_color: '#ffffff',
+      text_color: '#1f2937',
+      primary_color: '#2563eb',
+      accent_color: '#10b981'
+    };
+
+    let salesData = [];
+    let filteredData = [];
+    let currentFilter = 'الكل';
+    let deleteConfirmId = null;
+    let isDarkMode = false;
+    let minProfitMargin = 10;
+    let searchTerm = '';
+
+    function formatNumber(num) {
+      return new Intl.NumberFormat('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num);
+    }
+
+    function getCategoryColor(category) {
+      const colors = {
+        'إلكترونيات': '#3b82f6',
+        'ملابس': '#ec4899',
+        'أطعمة': '#f59e0b',
+        'أثاث': '#8b5cf6',
+        'أخرى': '#6b7280'
+      };
+      return colors[category] || '#6b7280';
+    }
+
+    function getCategoryBadge(category) {
+      const classes = {
+        'إلكترونيات': 'bg-blue-100 text-blue-800',
+        'ملابس': 'bg-pink-100 text-pink-800',
+        'أطعمة': 'bg-orange-100 text-orange-800',
+        'أثاث': 'bg-purple-100 text-purple-800',
+        'أخرى': 'bg-gray-100 text-gray-800'
+      };
+      return classes[category] || 'bg-gray-100 text-gray-800';
+    }
+
+    function updatePreview() {
+      const purchasePrice = parseFloat(document.getElementById('purchase-price').value) || 0;
+      const salePrice = parseFloat(document.getElementById('sale-price').value) || 0;
+      const quantity = parseInt(document.getElementById('quantity').value) || 0;
+      
+      const preview = document.getElementById('calc-preview');
+      
+      if (purchasePrice > 0 || salePrice > 0 || quantity > 0) {
+        preview.classList.remove('hidden');
+        const cost = purchasePrice * quantity;
+        const revenue = salePrice * quantity;
+        const profit = revenue - cost;
+        
+        document.getElementById('preview-cost').textContent = formatNumber(cost);
+        document.getElementById('preview-revenue').textContent = formatNumber(revenue);
+        document.getElementById('preview-profit').textContent = formatNumber(profit);
+        document.getElementById('preview-profit').style.color = profit >= 0 ? '#16a34a' : '#dc2626';
+      } else {
+        preview.classList.add('hidden');
+      }
+    }
+
+    function updateStats() {
+      const totalItems = filteredData.length;
+      const totalCost = filteredData.reduce((sum, item) => sum + item.total_cost, 0);
+      const totalRevenue = filteredData.reduce((sum, item) => sum + item.total_revenue, 0);
+      const totalProfit = filteredData.reduce((sum, item) => sum + item.profit, 0);
+
+      document.getElementById('total-items').textContent = totalItems;
+      document.getElementById('total-cost').textContent = formatNumber(totalCost);
+      document.getElementById('total-revenue').textContent = formatNumber(totalRevenue);
+      document.getElementById('total-profit').textContent = formatNumber(totalProfit);
+      document.getElementById('total-profit').style.color = totalProfit >= 0 ? '#16a34a' : '#dc2626';
+      
+      updateSmartInsights();
+      checkLowProfitProducts();
+    }
+
+    function updateSmartInsights() {
+      if (salesData.length === 0) return;
+
+      // أفضل منتج
+      const topProduct = salesData.reduce((max, item) => item.profit > max.profit ? item : max);
+      document.getElementById('top-product').textContent = topProduct.product_name;
+      document.getElementById('top-profit').textContent = formatNumber(topProduct.profit);
+
+      // أسوأ منتج
+      const worstProduct = salesData.reduce((min, item) => item.profit < min.profit ? item : min);
+      document.getElementById('worst-product').textContent = worstProduct.product_name;
+      document.getElementById('worst-profit').textContent = formatNumber(worstProduct.profit);
+
+      // متوسط الربح اليومي
+      const dailyProfits = {};
+      salesData.forEach(item => {
+        const date = new Date(item.created_at).toISOString().split('T')[0];
+        dailyProfits[date] = (dailyProfits[date] || 0) + item.profit;
+      });
+      
+      const avgDaily = Object.values(dailyProfits).reduce((a, b) => a + b, 0) / Object.keys(dailyProfits).length;
+      const bestDay = Object.entries(dailyProfits).reduce((max, [date, profit]) => profit > max[1] ? [date, profit] : max);
+      
+      document.getElementById('avg-daily-profit').textContent = formatNumber(avgDaily);
+      document.getElementById('best-day').textContent = 'أفضل يوم: ' + (bestDay[0] || '-');
+    }
+
+    function checkLowProfitProducts() {
+      const lowProfitProducts = salesData.filter(item => {
+        const margin = (item.profit / item.total_revenue) * 100 || 0;
+        return margin < minProfitMargin && item.total_revenue > 0;
+      });
+
+      const alert = document.getElementById('low-profit-alert');
+      if (lowProfitProducts.length > 0) {
+        alert.classList.remove('hidden');
+        const list = lowProfitProducts.map(p => {
+          const margin = ((p.profit / p.total_revenue) * 100).toFixed(1);
+          return `${p.product_name} (${margin}%)`;
+        }).join(', ');
+        document.getElementById('low-profit-list').textContent = list;
+      } else {
+        alert.classList.add('hidden');
+      }
+    }
+
+    function filterByCategory(category) {
+      currentFilter = category;
+      filteredData = category === 'الكل' ? [...salesData] : salesData.filter(item => item.category === category);
+      
+      document.querySelectorAll('.tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      updateStats();
+      renderTable();
+    }
+
+    function performSearch(term) {
+      searchTerm = term.toLowerCase();
+      applyAllFilters();
+    }
+
+    function applyAdvancedFilter() {
+      applyAllFilters();
+    }
+
+    function applyAllFilters() {
+      let filtered = [...salesData];
+
+      // Search filter
+      if (searchTerm) {
+        filtered = filtered.filter(item => 
+          item.product_name.toLowerCase().includes(searchTerm)
+        );
+      }
+
+      // Category filter
+      if (currentFilter !== 'الكل') {
+        filtered = filtered.filter(item => item.category === currentFilter);
+      }
+
+      // Date range filter
+      const dateFrom = document.getElementById('filter-date-from').value;
+      const dateTo = document.getElementById('filter-date-to').value;
+      
+      if (dateFrom) {
+        filtered = filtered.filter(item => new Date(item.created_at) >= new Date(dateFrom));
+      }
+      if (dateTo) {
+        filtered = filtered.filter(item => new Date(item.created_at) <= new Date(dateTo + 'T23:59:59'));
+      }
+
+      // Profit range filter
+      const profitRange = document.getElementById('filter-profit-range').value;
+      if (profitRange) {
+        filtered = filtered.filter(item => {
+          const margin = item.total_revenue > 0 ? (item.profit / item.total_revenue) * 100 : 0;
+          if (profitRange === 'high') return margin >= 50;
+          if (profitRange === 'medium') return margin >= 20 && margin < 50;
+          if (profitRange === 'low') return margin >= 0 && margin < 20;
+          if (profitRange === 'loss') return margin < 0;
+          return true;
+        });
+      }
+
+      filteredData = filtered;
+      updateStats();
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('sales-table');
+      const emptyState = document.getElementById('empty-state');
+
+      if (filteredData.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      
+      const existingRows = new Map();
+      tbody.querySelectorAll('tr[data-id]').forEach(row => {
+        existingRows.set(row.dataset.id, row);
+      });
+
+      filteredData.forEach((item) => {
+        const id = item.__backendId;
+        let row = existingRows.get(id);
+        
+        if (!row) {
+          row = document.createElement('tr');
+          row.dataset.id = id;
+          row.className = 'table-row border-b border-gray-100';
+          tbody.appendChild(row);
+        }
+
+        const profitClass = item.profit >= 0 ? 'text-green-600' : 'text-red-600';
+        const categoryClass = getCategoryBadge(item.category);
+        const isConfirming = deleteConfirmId === id;
+        
+        row.innerHTML = `
+          <td class="px-4 py-4 text-right font-medium text-gray-800">${escapeHtml(item.product_name)}</td>
+          <td class="px-4 py-4 text-center"><span class="category-badge ${categoryClass}">${item.category || '-'}</span></td>
+          <td class="px-4 py-4 text-center text-gray-600">${formatNumber(item.purchase_price)}</td>
+          <td class="px-4 py-4 text-center text-gray-600">${formatNumber(item.sale_price)}</td>
+          <td class="px-4 py-4 text-center text-gray-600">${item.quantity}</td>
+          <td class="px-4 py-4 text-center text-red-600 font-medium">${formatNumber(item.total_cost)}</td>
+          <td class="px-4 py-4 text-center text-blue-600 font-medium">${formatNumber(item.total_revenue)}</td>
+          <td class="px-4 py-4 text-center ${profitClass} font-bold">${formatNumber(item.profit)}</td>
+          <td class="px-4 py-4 text-center">
+            ${isConfirming ? `
+              <div class="flex gap-2 justify-center">
+                <button onclick="confirmDelete('${id}')" class="bg-red-600 hover:bg-red-700 text-white text-xs px-3 py-1 rounded-lg transition-colors">✓</button>
+                <button onclick="cancelDelete()" class="bg-gray-400 hover:bg-gray-500 text-white text-xs px-3 py-1 rounded-lg transition-colors">✕</button>
+              </div>
+            ` : `
+              <div class="flex gap-2 justify-center">
+                <button onclick="editProduct('${id}')" class="text-blue-500 hover:text-blue-700 hover:bg-blue-50 p-2 rounded-lg transition-all">✏️</button>
+                <button onclick="requestDelete('${id}')" class="text-red-500 hover:text-red-700 hover:bg-red-50 p-2 rounded-lg transition-all">🗑️</button>
+              </div>
+            `}
+          </td>
+        `;
+      });
+
+      existingRows.forEach(row => row.remove());
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function requestDelete(id) {
+      deleteConfirmId = id;
+      renderTable();
+    }
+
+    function cancelDelete() {
+      deleteConfirmId = null;
+      renderTable();
+    }
+
+    async function confirmDelete(id) {
+      const item = salesData.find(s => s.__backendId === id);
+      if (!item) return;
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const originalDisabled = submitBtn.disabled;
+      submitBtn.disabled = true;
+
+      const result = await window.dataSdk.delete(item);
+      
+      if (result.isError) {
+        console.error('Delete failed:', result.error);
+        alert('فشل حذف المنتج');
+      }
+      
+      submitBtn.disabled = originalDisabled;
+      deleteConfirmId = null;
+    }
+
+    function editProduct(id) {
+      const item = salesData.find(s => s.__backendId === id);
+      if (!item) return;
+
+      document.getElementById('edit-id').value = id;
+      document.getElementById('edit-product-name').value = item.product_name;
+      document.getElementById('edit-category').value = item.category;
+      document.getElementById('edit-purchase-price').value = item.purchase_price;
+      document.getElementById('edit-sale-price').value = item.sale_price;
+      document.getElementById('edit-quantity').value = item.quantity;
+
+      document.getElementById('edit-modal').classList.add('active');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.remove('active');
+    }
+
+    document.getElementById('edit-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const id = document.getElementById('edit-id').value;
+      const item = salesData.find(s => s.__backendId === id);
+      if (!item) return;
+
+      const purchasePrice = parseFloat(document.getElementById('edit-purchase-price').value);
+      const salePrice = parseFloat(document.getElementById('edit-sale-price').value);
+      const quantity = parseInt(document.getElementById('edit-quantity').value);
+
+      const updatedItem = {
+        ...item,
+        product_name: document.getElementById('edit-product-name').value,
+        category: document.getElementById('edit-category').value,
+        purchase_price: purchasePrice,
+        sale_price: salePrice,
+        quantity: quantity,
+        total_cost: purchasePrice * quantity,
+        total_revenue: salePrice * quantity,
+        profit: (salePrice * quantity) - (purchasePrice * quantity)
+      };
+
+      const result = await window.dataSdk.update(updatedItem);
+      if (result.isError) {
+        console.error('Update failed:', result.error);
+      } else {
+        closeEditModal();
+      }
+    });
+
+    const dataHandler = {
+      onDataChanged(data) {
+        salesData = data;
+        filteredData = currentFilter === 'الكل' ? [...data] : data.filter(item => item.category === currentFilter);
+        localStorage.setItem('invoicex_sales_data', JSON.stringify(data));
+        updateStats();
+        renderTable();
+      }
+    };
+
+    function loadFromLocalStorage() {
+      const saved = localStorage.getItem('invoicex_sales_data');
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          salesData = data;
+          filteredData = data;
+          updateStats();
+          renderTable();
+        } catch (e) {
+          console.error('Failed to load from localStorage:', e);
+        }
+      }
+    }
+
+    document.getElementById('sales-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (salesData.length >= 999) return;
+
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnLoading = document.getElementById('btn-loading');
+
+      submitBtn.disabled = true;
+      btnText.classList.add('hidden');
+      btnLoading.classList.remove('hidden');
+
+      const productName = document.getElementById('product-name').value.trim();
+      const category = document.getElementById('product-category').value;
+      const purchasePrice = parseFloat(document.getElementById('purchase-price').value);
+      const salePrice = parseFloat(document.getElementById('sale-price').value);
+      const quantity = parseInt(document.getElementById('quantity').value);
+
+      const totalCost = purchasePrice * quantity;
+      const totalRevenue = salePrice * quantity;
+      const profit = totalRevenue - totalCost;
+
+      const result = await window.dataSdk.create({
+        product_name: productName,
+        category: category,
+        purchase_price: purchasePrice,
+        sale_price: salePrice,
+        quantity: quantity,
+        total_cost: totalCost,
+        total_revenue: totalRevenue,
+        profit: profit,
+        created_at: new Date().toISOString()
+      });
+
+      if (result.isError) {
+        console.error('Create failed:', result.error);
+      } else {
+        document.getElementById('sales-form').reset();
+        document.getElementById('calc-preview').classList.add('hidden');
+      }
+
+      submitBtn.disabled = false;
+      btnText.classList.remove('hidden');
+      btnLoading.classList.add('hidden');
+    });
+
+    ['purchase-price', 'sale-price', 'quantity'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePreview);
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      performSearch(e.target.value);
+    });
+
+    document.getElementById('filter-date-from')?.addEventListener('change', applyAllFilters);
+    document.getElementById('filter-date-to')?.addEventListener('change', applyAllFilters);
+    document.getElementById('filter-profit-range')?.addEventListener('change', applyAllFilters);
+
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      document.body.classList.toggle('dark-mode');
+      document.getElementById('dark-toggle').textContent = isDarkMode ? '☀️' : '🌙';
+      localStorage.setItem('darkMode', isDarkMode);
+    }
+
+    function toggleCategoryFilter() {
+      document.getElementById('filter-section').classList.toggle('hidden');
+    }
+
+    function toggleAdvancedFilter() {
+      document.getElementById('advanced-filter-section').classList.toggle('hidden');
+    }
+
+    function exportToPDF() {
+      const element = document.createElement('div');
+      element.innerHTML = `
+        <div style="padding: 20px; direction: rtl; text-align: right;">
+          <h1 style="text-align: center; margin-bottom: 20px; font-size: 24px;">تقرير المبيعات</h1>
+          <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">التاريخ: ${new Date().toLocaleDateString('ar-SA')}</p>
+          
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px;">
+            <thead>
+              <tr style="background-color: #f0f0f0;">
+                <th style="border: 1px solid #ddd; padding: 10px; text-align: right;">المنتج</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">التصنيف</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">سعر الشراء</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">سعر البيع</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">الكمية</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">التكلفة</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">الإيراد</th>
+                <th style="border: 1px solid #ddd; padding: 10px;">الربح</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredData.map(item => `
+                <tr>
+                  <td style="border: 1px solid #ddd; padding: 10px; text-align: right;">${escapeHtml(item.product_name)}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px;">${item.category || '-'}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px;">${formatNumber(item.purchase_price)}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px;">${formatNumber(item.sale_price)}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px;">${item.quantity}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px;">${formatNumber(item.total_cost)}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px;">${formatNumber(item.total_revenue)}</td>
+                  <td style="border: 1px solid #ddd; padding: 10px; color: ${item.profit >= 0 ? 'green' : 'red'};">${formatNumber(item.profit)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <div style="background-color: #f9f9f9; padding: 15px; border-radius: 8px; text-align: center;">
+            <p style="margin: 5px;"><strong>إجمالي التكلفة:</strong> ${formatNumber(filteredData.reduce((s, item) => s + item.total_cost, 0))}</p>
+            <p style="margin: 5px;"><strong>إجمالي الإيراد:</strong> ${formatNumber(filteredData.reduce((s, item) => s + item.total_revenue, 0))}</p>
+            <p style="margin: 5px; color: green;"><strong>صافي الربح:</strong> ${formatNumber(filteredData.reduce((s, item) => s + item.profit, 0))}</p>
+          </div>
+        </div>
+      `;
+
+      // طباعة مباشرة بدلاً من تنزيل PDF
+      const printWindow = window.open('', '', 'height=600,width=800');
+      printWindow.document.write('<html><head><title>تقرير المبيعات</title>');
+      printWindow.document.write('<meta charset="UTF-8">');
+      printWindow.document.write('<style>body { font-family: Arial, sans-serif; direction: rtl; } table { border-collapse: collapse; } th, td { border: 1px solid #ddd; padding: 8px; }</style>');
+      printWindow.document.write('</head><body>');
+      printWindow.document.write(element.innerHTML);
+      printWindow.document.write('</body></html>');
+      printWindow.document.close();
+      printWindow.print();
+    }
+
+    function exportToExcel() {
+      const rows = [['المنتج', 'التصنيف', 'سعر الشراء', 'سعر البيع', 'الكمية', 'التكلفة', 'الإيراد', 'الربح', 'التاريخ']];
+      
+      filteredData.forEach(item => {
+        rows.push([
+          item.product_name,
+          item.category || '-',
+          item.purchase_price,
+          item.sale_price,
+          item.quantity,
+          item.total_cost,
+          item.total_revenue,
+          item.profit,
+          new Date(item.created_at).toLocaleDateString('ar-SA')
+        ]);
+      });
+
+      // تحويل إلى CSV
+      const csvContent = rows.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `sales_report_${new Date().toISOString().split('T')[0]}.csv`);
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function showDailyReport() {
+      const today = new Date().toISOString().split('T')[0];
+      const todayData = {
+        items: [],
+        cost: 0,
+        revenue: 0,
+        profit: 0
+      };
+
+      salesData.forEach(item => {
+        const itemDate = item.created_at.split('T')[0];
+        if (itemDate === today) {
+          todayData.items.push(item);
+          todayData.cost += item.total_cost;
+          todayData.revenue += item.total_revenue;
+          todayData.profit += item.profit;
+        }
+      });
+
+      const content = document.getElementById('report-content');
+      content.innerHTML = `
+        <div class="bg-indigo-50 p-4 rounded-xl">
+          <h3 class="text-lg font-bold text-indigo-900 mb-3">📅 تقرير اليوم - ${new Date(today).toLocaleDateString('ar-SA')}</h3>
+          ${todayData.items.length === 0 ? 
+            '<p class="text-gray-600 text-center">لا توجد مبيعات اليوم</p>' :
+            `
+            <div class="mb-4 grid grid-cols-3 gap-3">
+              <div class="bg-white p-3 rounded-lg text-center">
+                <p class="text-xs text-gray-500">التكلفة</p>
+                <p class="text-lg font-bold text-red-600">${formatNumber(todayData.cost)}</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg text-center">
+                <p class="text-xs text-gray-500">الإيراد</p>
+                <p class="text-lg font-bold text-blue-600">${formatNumber(todayData.revenue)}</p>
+              </div>
+              <div class="bg-white p-3 rounded-lg text-center">
+                <p class="text-xs text-gray-500">الربح</p>
+                <p class="text-lg font-bold ${todayData.profit >= 0 ? 'text-green-600' : 'text-red-600'}">${formatNumber(todayData.profit)}</p>
+              </div>
+            </div>
+            <table class="w-full text-sm">
+              <tr class="font-bold border-b bg-indigo-100">
+                <td class="py-2 px-2 text-right">المنتج</td>
+                <td class="py-2 px-2 text-center">الكمية</td>
+                <td class="py-2 px-2 text-center">التكلفة</td>
+                <td class="py-2 px-2 text-center">الإيراد</td>
+                <td class="py-2 px-2 text-center">الربح</td>
+              </tr>
+              ${todayData.items.map(item => `
+                <tr class="border-b hover:bg-white">
+                  <td class="py-2 px-2 text-right font-medium">${item.product_name}</td>
+                  <td class="py-2 px-2 text-center">${item.quantity}</td>
+                  <td class="py-2 px-2 text-center text-red-600">${formatNumber(item.total_cost)}</td>
+                  <td class="py-2 px-2 text-center text-blue-600">${formatNumber(item.total_revenue)}</td>
+                  <td class="py-2 px-2 text-center font-bold ${item.profit >= 0 ? 'text-green-600' : 'text-red-600'}">${formatNumber(item.profit)}</td>
+                </tr>
+              `).join('')}
+            </table>
+            `
+          }
+        </div>
+      `;
+
+      document.getElementById('report-title').textContent = '📅 التقرير اليومي';
+      document.getElementById('report-modal').classList.add('active');
+    }
+
+    function showMonthlyReport() {
+      const monthlyData = {};
+      const currentYear = new Date().getFullYear();
+      const currentMonth = new Date().getMonth();
+
+      salesData.forEach(item => {
+        const date = new Date(item.created_at);
+        const month = date.getMonth();
+        const year = date.getFullYear();
+        
+        if (year === currentYear && month === currentMonth) {
+          const day = date.getDate();
+          if (!monthlyData[day]) {
+            monthlyData[day] = { cost: 0, revenue: 0, profit: 0 };
+          }
+          monthlyData[day].cost += item.total_cost;
+          monthlyData[day].revenue += item.total_revenue;
+          monthlyData[day].profit += item.profit;
+        }
+      });
+
+      const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      const content = document.getElementById('report-content');
+      content.innerHTML = `
+        <div class="bg-blue-50 p-4 rounded-xl">
+          <h3 class="text-lg font-bold text-blue-900 mb-3">${monthNames[currentMonth]} ${currentYear}</h3>
+          ${Object.keys(monthlyData).length === 0 ? 
+            '<p class="text-gray-600 text-center">لا توجد بيانات</p>' :
+            `<table class="w-full text-sm">
+              <tr class="font-bold border-b">
+                <td class="py-2">اليوم</td>
+                <td class="py-2 text-center">التكلفة</td>
+                <td class="py-2 text-center">الإيراد</td>
+                <td class="py-2 text-center">الربح</td>
+              </tr>
+              ${Object.entries(monthlyData).map(([day, data]) => `
+                <tr class="border-b hover:bg-gray-50">
+                  <td class="py-2">${day}</td>
+                  <td class="py-2 text-center text-red-600">${formatNumber(data.cost)}</td>
+                  <td class="py-2 text-center text-blue-600">${formatNumber(data.revenue)}</td>
+                  <td class="py-2 text-center font-bold ${data.profit >= 0 ? 'text-green-600' : 'text-red-600'}">${formatNumber(data.profit)}</td>
+                </tr>
+              `).join('')}
+            </table>`
+          }
+        </div>
+      `;
+
+      document.getElementById('report-title').textContent = '📈 التقرير الشهري';
+      document.getElementById('report-modal').classList.add('active');
+    }
+
+    function showAnnualReport() {
+      const yearlyData = {};
+      const currentYear = new Date().getFullYear();
+
+      salesData.forEach(item => {
+        const date = new Date(item.created_at);
+        if (date.getFullYear() === currentYear) {
+          const month = date.getMonth();
+          const monthName = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][month];
+          
+          if (!yearlyData[monthName]) {
+            yearlyData[monthName] = { cost: 0, revenue: 0, profit: 0 };
+          }
+          yearlyData[monthName].cost += item.total_cost;
+          yearlyData[monthName].revenue += item.total_revenue;
+          yearlyData[monthName].profit += item.profit;
+        }
+      });
+
+      const content = document.getElementById('report-content');
+      content.innerHTML = `
+        <div class="bg-purple-50 p-4 rounded-xl">
+          <h3 class="text-lg font-bold text-purple-900 mb-3">السنة المالية ${currentYear}</h3>
+          ${Object.keys(yearlyData).length === 0 ? 
+            '<p class="text-gray-600 text-center">لا توجد بيانات</p>' :
+            `<table class="w-full text-sm">
+              <tr class="font-bold border-b">
+                <td class="py-2">الشهر</td>
+                <td class="py-2 text-center">التكلفة</td>
+                <td class="py-2 text-center">الإيراد</td>
+                <td class="py-2 text-center">الربح</td>
+              </tr>
+              ${Object.entries(yearlyData).map(([month, data]) => `
+                <tr class="border-b hover:bg-gray-50">
+                  <td class="py-2">${month}</td>
+                  <td class="py-2 text-center text-red-600">${formatNumber(data.cost)}</td>
+                  <td class="py-2 text-center text-blue-600">${formatNumber(data.revenue)}</td>
+                  <td class="py-2 text-center font-bold ${data.profit >= 0 ? 'text-green-600' : 'text-red-600'}">${formatNumber(data.profit)}</td>
+                </tr>
+              `).join('')}
+            </table>`
+          }
+        </div>
+      `;
+
+      document.getElementById('report-title').textContent = '📉 التقرير السنوي';
+      document.getElementById('report-modal').classList.add('active');
+    }
+
+    function showInventory() {
+      const inventoryData = {};
+      salesData.forEach(item => {
+        if (!inventoryData[item.product_name]) {
+          inventoryData[item.product_name] = {
+            category: item.category,
+            quantity: 0,
+            totalRevenue: 0
+          };
+        }
+        inventoryData[item.product_name].quantity += item.quantity;
+        inventoryData[item.product_name].totalRevenue += item.total_revenue;
+      });
+
+      const content = document.getElementById('inventory-content');
+      content.innerHTML = `
+        <div class="space-y-3">
+          ${Object.entries(inventoryData).length === 0 ?
+            '<p class="text-gray-600 text-center">لا توجد منتجات</p>' :
+            Object.entries(inventoryData).map(([product, data]) => `
+              <div class="glass-card p-4 rounded-xl">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-bold text-gray-800">${product}</h4>
+                    <span class="category-badge ${getCategoryBadge(data.category)}">${data.category || '-'}</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-2xl font-bold text-blue-600">${data.quantity}</p>
+                    <p class="text-sm text-gray-500">إجمالي الكمية</p>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-600 mt-2">الإيراد الكلي: ${formatNumber(data.totalRevenue)}</p>
+              </div>
+            `).join('')
+          }
+        </div>
+      `;
+
+      document.getElementById('inventory-modal').classList.add('active');
+    }
+
+    function showCharts() {
+      document.getElementById('chart-modal').classList.add('active');
+      switchChart('profit');
+    }
+
+    function switchChart(type) {
+      document.querySelectorAll('#chart-modal .tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const ctx = document.getElementById('chart-canvas');
+      
+      // رسم الرسوم البيانية باستخدام Canvas بدلاً من Chart.js
+      const context = ctx.getContext('2d');
+      const rect = ctx.getBoundingClientRect();
+      ctx.width = rect.width;
+      ctx.height = rect.height;
+
+      if (type === 'profit') {
+        const data = {};
+        salesData.forEach(item => {
+          const date = new Date(item.created_at).toLocaleDateString('ar-SA');
+          data[date] = (data[date] || 0) + item.profit;
+        });
+
+        const dates = Object.keys(data);
+        const profits = Object.values(data);
+        drawLineChart(context, dates, profits, 'الأرباح اليومية', '#10b981');
+      } else if (type === 'category') {
+        const categories = {};
+        salesData.forEach(item => {
+          categories[item.category || 'أخرى'] = (categories[item.category || 'أخرى'] || 0) + item.total_revenue;
+        });
+
+        drawPieChart(context, Object.keys(categories), Object.values(categories), ['#3b82f6', '#ec4899', '#f59e0b', '#8b5cf6', '#6b7280']);
+      } else if (type === 'trend') {
+        const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'];
+        const monthlyProfit = new Array(6).fill(0);
+        const currentYear = new Date().getFullYear();
+
+        salesData.forEach(item => {
+          const date = new Date(item.created_at);
+          if (date.getFullYear() === currentYear) {
+            monthlyProfit[date.getMonth()] += item.profit;
+          }
+        });
+
+        drawBarChart(context, months, monthlyProfit, 'الربح الشهري', '#3b82f6');
+      }
+    }
+
+    function drawLineChart(ctx, labels, data, label, color) {
+      const width = ctx.canvas.width;
+      const height = ctx.canvas.height;
+      const padding = 40;
+      const chartWidth = width - padding * 2;
+      const chartHeight = height - padding * 2;
+      
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#f9fafb';
+      ctx.fillRect(0, 0, width, height);
+
+      const maxValue = Math.max(...data, 0);
+      const minValue = Math.min(...data, 0);
+      const range = maxValue - minValue || 1;
+
+      // رسم المحاور
+      ctx.strokeStyle = '#d1d5db';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padding, padding);
+      ctx.lineTo(padding, height - padding);
+      ctx.lineTo(width - padding, height - padding);
+      ctx.stroke();
+
+      // رسم البيانات
+      if (data.length > 0) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.fillStyle = color + '20';
+        ctx.beginPath();
+
+        data.forEach((value, i) => {
+          const x = padding + (i / (data.length - 1)) * chartWidth;
+          const y = height - padding - ((value - minValue) / range) * chartHeight;
+          
+          if (i === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        });
+
+        ctx.stroke();
+
+        // نقاط البيانات
+        data.forEach((value, i) => {
+          const x = padding + (i / (data.length - 1)) * chartWidth;
+          const y = height - padding - ((value - minValue) / range) * chartHeight;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // النص
+      ctx.fillStyle = '#6b7280';
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, width / 2, height - 10);
+    }
+
+    function drawBarChart(ctx, labels, data, label, color) {
+      const width = ctx.canvas.width;
+      const height = ctx.canvas.height;
+      const padding = 40;
+      const chartWidth = width - padding * 2;
+      const chartHeight = height - padding * 2;
+      
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#f9fafb';
+      ctx.fillRect(0, 0, width, height);
+
+      const maxValue = Math.max(...data, 0);
+      const barWidth = chartWidth / data.length;
+
+      // رسم المحاور
+      ctx.strokeStyle = '#d1d5db';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padding, padding);
+      ctx.lineTo(padding, height - padding);
+      ctx.lineTo(width - padding, height - padding);
+      ctx.stroke();
+
+      // الأعمدة
+      data.forEach((value, i) => {
+        const x = padding + i * barWidth + barWidth * 0.1;
+        const barHeight = (value / maxValue) * chartHeight;
+        const y = height - padding - barHeight;
+
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, barWidth * 0.8, barHeight);
+
+        // التسميات
+        ctx.fillStyle = '#6b7280';
+        ctx.font = '10px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(labels[i], x + barWidth * 0.4, height - padding + 15);
+      });
+    }
+
+    function drawPieChart(ctx, labels, data, colors) {
+      const width = ctx.canvas.width;
+      const height = ctx.canvas.height;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = Math.min(width, height) / 2 - 40;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#f9fafb';
+      ctx.fillRect(0, 0, width, height);
+
+      const total = data.reduce((sum, val) => sum + val, 0);
+      let currentAngle = -Math.PI / 2;
+
+      data.forEach((value, i) => {
+        const sliceAngle = (value / total) * 2 * Math.PI;
+        
+        // رسم الجزء
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+        ctx.lineTo(centerX, centerY);
+        ctx.fill();
+
+        // التسمية
+        const labelAngle = currentAngle + sliceAngle / 2;
+        const labelX = centerX + Math.cos(labelAngle) * (radius * 0.7);
+        const labelY = centerY + Math.sin(labelAngle) * (radius * 0.7);
+        
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const percentage = ((value / total) * 100).toFixed(0);
+        ctx.fillText(percentage + '%', labelX, labelY);
+
+        currentAngle += sliceAngle;
+      });
+
+      // وسيلة الإيضاح
+      const legendX = width - 150;
+      const legendY = 20;
+      labels.forEach((label, i) => {
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fillRect(legendX, legendY + i * 20, 12, 12);
+        
+        ctx.fillStyle = '#374151';
+        ctx.font = '11px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, legendX + 18, legendY + i * 20 + 10);
+      });
+    }
+
+    function backupAndRestore() {
+      const backupText = JSON.stringify(salesData, null, 2);
+      const blob = new Blob([backupText], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function closeReport() {
+      document.getElementById('report-modal').classList.remove('active');
+    }
+
+    function closeChart() {
+      document.getElementById('chart-modal').classList.remove('active');
+    }
+
+    function closeInventory() {
+      document.getElementById('inventory-modal').classList.remove('active');
+    }
+
+    document.getElementById('report-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'report-modal') closeReport();
+    });
+
+    document.getElementById('chart-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'chart-modal') closeChart();
+    });
+
+    document.getElementById('inventory-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'inventory-modal') closeInventory();
+    });
+
+    document.getElementById('edit-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'edit-modal') closeEditModal();
+    });
+
+    function onConfigChange(config) {
+      const title = config.app_title || defaultConfig.app_title;
+      document.getElementById('app-title').textContent = title;
+      
+      if (config.min_profit_margin) {
+        minProfitMargin = parseInt(config.min_profit_margin);
+        checkLowProfitProducts();
+      }
+    }
+
+    // نسخة محلية من localStorage للبيانات
+    const localStorageDb = {
+      data: [],
+      
+      async init(handler) {
+        // تحميل البيانات من localStorage
+        const saved = localStorage.getItem('invoicex_db');
+        if (saved) {
+          try {
+            this.data = JSON.parse(saved);
+          } catch (e) {
+            this.data = [];
+          }
+        }
+        
+        // إخطار المعالج بالبيانات الأولية
+        if (handler && handler.onDataChanged) {
+          handler.onDataChanged(this.data);
+        }
+        
+        return { isOk: true, isError: false, data: null };
+      },
+      
+      async create(record) {
+        try {
+          const item = {
+            ...record,
+            __backendId: Date.now().toString() + Math.random().toString(36).substr(2, 9)
+          };
+          this.data.push(item);
+          this.save();
+          
+          // إخطار المستمعين
+          if (window.currentDataHandler && window.currentDataHandler.onDataChanged) {
+            window.currentDataHandler.onDataChanged([...this.data]);
+          }
+          
+          return { isOk: true, isError: false, data: null };
+        } catch (e) {
+          return { isOk: false, isError: true, error: e };
+        }
+      },
+      
+      async update(record) {
+        try {
+          const index = this.data.findIndex(item => item.__backendId === record.__backendId);
+          if (index >= 0) {
+            this.data[index] = record;
+            this.save();
+            
+            if (window.currentDataHandler && window.currentDataHandler.onDataChanged) {
+              window.currentDataHandler.onDataChanged([...this.data]);
+            }
+          }
+          return { isOk: true, isError: false, data: null };
+        } catch (e) {
+          return { isOk: false, isError: true, error: e };
+        }
+      },
+      
+      async delete(record) {
+        try {
+          this.data = this.data.filter(item => item.__backendId !== record.__backendId);
+          this.save();
+          
+          if (window.currentDataHandler && window.currentDataHandler.onDataChanged) {
+            window.currentDataHandler.onDataChanged([...this.data]);
+          }
+          
+          return { isOk: true, isError: false, data: null };
+        } catch (e) {
+          return { isOk: false, isError: true, error: e };
+        }
+      },
+      
+      save() {
+        localStorage.setItem('invoicex_db', JSON.stringify(this.data));
+      }
+    };
+
+    // استبدال SDK بنسخة محلية
+    if (!window.dataSdk) {
+      window.dataSdk = localStorageDb;
+    }
+
+    // إنشاء ملف Service Worker ديناميكياً إذا لم يكن موجوداً
+    if ('serviceWorker' in navigator && !window.swCreated) {
+      const swCode = `
+const CACHE_NAME = 'invoicex-cache-v1';
+const urlsToCache = [
+  '/',
+  '/index.html',
+  'https://cdn.tailwindcss.com/3.4.17'
+];
+
+self.addEventListener('install', event => {
+  console.log('Service Worker installing...');
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => {
+      return cache.addAll(urlsToCache).catch(err => {
+        console.log('Cache addAll error:', err);
+      });
+    })
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', event => {
+  console.log('Service Worker activating...');
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(cacheName => {
+          if (cacheName !== CACHE_NAME) {
+            return caches.delete(cacheName);
+          }
+        })
+      );
+    })
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') {
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then(response => {
+      if (response) {
+        return response;
+      }
+
+      return fetch(event.request).then(response => {
+        if (!response || response.status !== 200 || response.type === 'error') {
+          return response;
+        }
+
+        const responseToCache = response.clone();
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, responseToCache);
+        });
+
+        return response;
+      }).catch(() => {
+        // عند فشل الاتصال، حاول إرجاع من الـ cache
+        return caches.match(event.request);
+      });
+    })
+  );
+});
+      `;
+
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(blob);
+      
+      try {
+        navigator.serviceWorker.register(swUrl).then(reg => {
+          console.log('Service Worker registered:', reg);
+        }).catch(err => {
+          console.log('SW registration error:', err);
+        });
+      } catch (e) {
+        console.log('SW error:', e);
+      }
+
+      window.swCreated = true;
+    }
+
+    async function init() {
+      if (localStorage.getItem('darkMode') === 'true') {
+        toggleDarkMode();
+      }
+
+      // تخزين معالج البيانات الحالي
+      window.currentDataHandler = dataHandler;
+
+      // تهيئة قاعدة البيانات المحلية
+      const dataResult = await window.dataSdk.init(dataHandler);
+      if (dataResult && dataResult.isError) {
+        console.error('Database init failed:', dataResult.error);
+      }
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d65548e42ec9e89',t:'MTc3MjUwNjE5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
